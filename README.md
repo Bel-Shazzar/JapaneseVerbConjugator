@@ -63,8 +63,8 @@ git clone https://github.com/Bel-Shazzar/JapaneseVerbConjugator.git
 To install the Library use the following command
 
 ```bash
-pip intall poetry
-poetry install [--with dev,test]
+pip install uv
+uv install [--with dev,test]
 ```
 
 You should be good to go! See the **Usage** section on how to get started using the library.
@@ -173,30 +173,25 @@ jvfg.copula.generate_presumptive_form(Formality.POLITE, Polarity.NEGATIVE) # ret
 
 ## Tests
 The coverage package is used to run the unittests. The configuration is defined in `.coveragerc`
-To run the tests, first install the testing requirements
-
-```bash
-poetry install --with test
-```
 
 ### Run tests
 You can run the tests like this
 
 ```bash
-poetry run coverage run -m unittest
+uv run --group test coverage run -m unittest
 ```
 
 #### View coverage report
 After running the tests with coverage you can show the coverage report like this
 
 ```bash
-poetry run coverage report
+uv run coverage report
 ```
 
 Alternatively you can generate an html representation like this
 
 ```bash
-poetry run coverage html
+uv run --group test coverage html
 ```
 
 You can open the html in a browser like this
