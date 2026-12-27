@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 from .enumerated_types import *
 from .exceptions import NonIrregularVerbError
 from .irregular_verb_groups import KURU_KANJI
@@ -8,7 +10,9 @@ class NoConjugationError(Exception):
         super().__init__(*args)
 
 
-def create_conjugation_dict():
+def create_conjugation_dict() -> (
+    dict[BaseForm, dict[Formality, dict[Tense, dict[Polarity, None]]]]
+):
     return {
         base_form: {
             formality: {
@@ -102,28 +106,28 @@ SURU_CONJUGATION[BaseForm.VOLITIONAL][Formality.POLITE][Tense.NONPAST][
 
 SURU_CONJUGATION[BaseForm.POTENTIAL][Formality.PLAIN][Tense.NONPAST][
     Polarity.POSITIVE
-] = "出来る"
+] = "できる"
 SURU_CONJUGATION[BaseForm.POTENTIAL][Formality.PLAIN][Tense.NONPAST][
     Polarity.NEGATIVE
-] = "出来ない"
+] = "できない"
 SURU_CONJUGATION[BaseForm.POTENTIAL][Formality.PLAIN][Tense.PAST][
     Polarity.POSITIVE
-] = "出来た"
+] = "できた"
 SURU_CONJUGATION[BaseForm.POTENTIAL][Formality.PLAIN][Tense.PAST][
     Polarity.NEGATIVE
-] = "出来なかった"
+] = "できなかった"
 SURU_CONJUGATION[BaseForm.POTENTIAL][Formality.POLITE][Tense.NONPAST][
     Polarity.POSITIVE
-] = "出来ます"
+] = "できます"
 SURU_CONJUGATION[BaseForm.POTENTIAL][Formality.POLITE][Tense.NONPAST][
     Polarity.NEGATIVE
-] = "出来ません"
+] = "できません"
 SURU_CONJUGATION[BaseForm.POTENTIAL][Formality.POLITE][Tense.PAST][
     Polarity.POSITIVE
-] = "出来ました"
+] = "できました"
 SURU_CONJUGATION[BaseForm.POTENTIAL][Formality.POLITE][Tense.PAST][
     Polarity.NEGATIVE
-] = "出来ませんでした"
+] = "できませんでした"
 
 SURU_CONJUGATION[BaseForm.CAUSATIVE][Formality.PLAIN][Tense.NONPAST][
     Polarity.POSITIVE
@@ -188,6 +192,33 @@ SURU_CONJUGATION[BaseForm.PASSIVE][Formality.POLITE][Tense.NONPAST][
 SURU_CONJUGATION[BaseForm.PASSIVE][Formality.POLITE][Tense.NONPAST][
     Polarity.NEGATIVE
 ] = "されません"
+
+SURU_KANJI_CONJUGATION = deepcopy(SURU_CONJUGATION)
+
+SURU_KANJI_CONJUGATION[BaseForm.POTENTIAL][Formality.PLAIN][Tense.NONPAST][
+    Polarity.POSITIVE
+] = "出来る"
+SURU_KANJI_CONJUGATION[BaseForm.POTENTIAL][Formality.PLAIN][Tense.NONPAST][
+    Polarity.NEGATIVE
+] = "出来ない"
+SURU_KANJI_CONJUGATION[BaseForm.POTENTIAL][Formality.PLAIN][Tense.PAST][
+    Polarity.POSITIVE
+] = "出来た"
+SURU_KANJI_CONJUGATION[BaseForm.POTENTIAL][Formality.PLAIN][Tense.PAST][
+    Polarity.NEGATIVE
+] = "出来なかった"
+SURU_KANJI_CONJUGATION[BaseForm.POTENTIAL][Formality.POLITE][Tense.NONPAST][
+    Polarity.POSITIVE
+] = "出来ます"
+SURU_KANJI_CONJUGATION[BaseForm.POTENTIAL][Formality.POLITE][Tense.NONPAST][
+    Polarity.NEGATIVE
+] = "出来ません"
+SURU_KANJI_CONJUGATION[BaseForm.POTENTIAL][Formality.POLITE][Tense.PAST][
+    Polarity.POSITIVE
+] = "出来ました"
+SURU_KANJI_CONJUGATION[BaseForm.POTENTIAL][Formality.POLITE][Tense.PAST][
+    Polarity.NEGATIVE
+] = "出来ませんでした"
 
 KURU_CONJUGATION = create_conjugation_dict()
 
@@ -360,9 +391,16 @@ KURU_CONJUGATION[BaseForm.PASSIVE][Formality.POLITE][Tense.NONPAST][
 
 
 def get_suru_conjugation(
-    base_form: BaseForm, formality: Formality, tense: Tense, polarity: Polarity
+    base_form: BaseForm,
+    includes_kanji: bool,
+    formality: Formality,
+    tense: Tense,
+    polarity: Polarity,
 ):
-    conjugated_verb = SURU_CONJUGATION[base_form][formality][tense][polarity]
+    if includes_kanji:
+        conjugated_verb = SURU_KANJI_CONJUGATION[base_form][formality][tense][polarity]
+    else:
+        conjugated_verb = SURU_CONJUGATION[base_form][formality][tense][polarity]
     if conjugated_verb is None:
         raise NoConjugationError(
             f"Suru cannot be conjugated with ({base_form.name}, {formality.name}, {tense}, {polarity.name})"
@@ -383,6 +421,7 @@ def get_kuru_conjugation(
 
 def get_irregular_conjugation(
     verb: str,
+    includes_kanji: bool,
     base_form: BaseForm,
     formality: Formality = Formality.PLAIN,
     tense: Tense = Tense.NONPAST,
@@ -390,7 +429,9 @@ def get_irregular_conjugation(
 ):
 
     if verb == IrregularVerb.SURU.value:
-        return get_suru_conjugation(base_form, formality, tense, polarity)
+        return get_suru_conjugation(
+            base_form, includes_kanji, formality, tense, polarity
+        )
     elif verb == IrregularVerb.KURU.value:
         return get_kuru_conjugation(base_form, formality, tense, polarity)
     elif verb == IrregularVerb.KURU_KANJI.value:

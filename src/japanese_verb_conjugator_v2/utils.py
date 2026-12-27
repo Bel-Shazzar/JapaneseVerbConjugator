@@ -2,6 +2,7 @@ from .constants.enumerated_types import *
 from .constants.irregular_verb_forms import get_irregular_conjugation
 from .constants.irregular_verb_groups import *
 from .constants.particle_constants import *
+from .constants.regex_constants import KANJI
 from .constants.verb_ending_constants import *
 
 
@@ -78,8 +79,9 @@ def handle_irregular_verb(
             on verb conjugation
     """
     verb_stem, particle_ending = splice_verb(verb, VerbClass.IRREGULAR)
+    includes_kanji = KANJI.search(verb) is not None
     ending = get_irregular_conjugation(
-        particle_ending, base_form, formality, tense, polarity
+        particle_ending, includes_kanji, base_form, formality, tense, polarity
     )
     return f"{verb_stem}{ending}"
 

@@ -1,6 +1,5 @@
 import unittest
 
-import romkan
 from parameterized import parameterized
 
 from japanese_verb_conjugator_v2.constants.enumerated_types import (
@@ -17,6 +16,7 @@ from japanese_verb_conjugator_v2.constants.irregular_verb_forms import (
     NoConjugationError,
     get_irregular_conjugation,
 )
+from japanese_verb_conjugator_v2.constants.regex_constants import KANJI
 from japanese_verb_conjugator_v2.verb_form_gen import (
     generate_japanese_copula_by_str,
     generate_japanese_copula_form,
@@ -73,11 +73,15 @@ class TestAllVerbForms(unittest.TestCase):
 
     @parameterized.expand([(verb.name.lower(), verb.value) for verb in IrregularVerb])
     def test_no_irregular_conjugation_error(self, _, verb):
+        includes_kanji = KANJI.search(verb) is not None
         with self.assertRaises(
             NoConjugationError,
         ):
             get_irregular_conjugation(
-                verb, base_form=BaseForm.PLAIN, formality=Formality.POLITE
+                verb,
+                includes_kanji=includes_kanji,
+                base_form=BaseForm.PLAIN,
+                formality=Formality.POLITE,
             )
 
 

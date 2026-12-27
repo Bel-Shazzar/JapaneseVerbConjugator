@@ -432,7 +432,7 @@ class IchidanVerbTaberu:
     provisional_polite_negative = "食べなければ"
 
 
-class IrregularVerbSuru:
+class IrregularVerbBenkyouSuru:
     # http://www.japaneseverbconjugator.com/Suru.asp
     romaji = "benkyousuru"
     verb_class = VerbClass.IRREGULAR
@@ -514,6 +514,90 @@ class IrregularVerbSuru:
     provisional_plain_negative = "勉強しなければ"
     provisional_polite_positive = "勉強しませば"
     provisional_polite_negative = "勉強しませんなら"
+
+
+class IrregularVerbSuru:
+    # http://www.japaneseverbconjugator.com/Suru.asp
+    romaji = "suru"
+    verb_class = VerbClass.IRREGULAR
+
+    # Plain Verb Forms
+    plain_nonpast_positive = "する"
+    plain_nonpast_negative = "しない"
+    plain_past_positive = "した"
+    plain_past_negative = "しなかった"
+
+    # Formal Verb Forms
+    polite_nonpast_positive = "します"
+    polite_nonpast_negative = "しません"
+    polite_past_positive = "しました"
+    polite_past_negative = "しませんでした"
+
+    # Te form (gerund)
+    te_plain_positive = "して"
+    te_plain_negative = "しなくて"
+    te_polite_positive = "しまして"
+    te_polite_negative = "しませんでして"
+
+    # Ta Forms
+    ta_plain_positive = plain_past_positive
+    ta_plain_negative = plain_past_negative
+    ta_polite_positive = polite_past_positive
+    ta_polite_negative = polite_past_negative
+
+    # Tari form
+    tari_plain_positive = "したり"
+    tari_plain_negative = "しなかったり"
+    tari_polite_positive = "しましたり"
+    tari_polite_negative = "しませんでしたり"
+
+    # Conditional Verb Forms
+    conditional_plain_positive = "したら"
+    conditional_plain_negative = "しなかったら"
+    conditional_polite_positive = "しましたら"
+    conditional_polite_negative = "しませんでしたら"
+
+    # Tara form
+    tara_plain_positive = conditional_plain_positive
+    tara_plain_negative = conditional_plain_negative
+    tara_polite_positive = conditional_polite_positive
+    tara_polite_negative = conditional_polite_negative
+
+    # Volitional Verb Forms
+    volitional_plain_positive = "しよう"
+    volitional_polite_positive = "しましょう"
+    volitional_plain_negative = "しないだろう"
+    volitional_polite_negative = "しないでしょう"
+
+    # Potential Verb Forms
+    potential_plain_positive = "できる"
+    potential_plain_negative = "できない"
+    potential_polite_positive = "できます"
+    potential_polite_negative = "できません"
+
+    # Imperative Verb Forms
+    imperative_plain_positive = "しろ"
+    imperative_plain_negative = "するな"
+    imperative_polite_positive = "してください"
+    imperative_polite_negative = "しないでください"
+
+    # Causative Verb Forms
+    causative_plain_positive = "させる"
+    causative_plain_negative = "ささない"
+    causative_polite_positive = "させます"
+    causative_polite_negative = "させません"
+
+    # Passive Verb Forms
+    passive_plain_positive = "される"
+    passive_plain_negative = "されない"
+    passive_polite_positive = "されます"
+    passive_polite_negative = "されません"
+
+    # Provisional Verb Forms
+    provisional_plain_positive = "すれば"
+    provisional_plain_negative = "しなければ"
+    provisional_polite_positive = "しませば"
+    provisional_polite_negative = "しませんなら"
 
 
 class IrregularVerbKuru:
@@ -711,6 +795,7 @@ VERB_LIST = [
     GodanVerbKudasaru,
     IchidanVerbTaberu,
     IrregularVerbSuru,
+    IrregularVerbBenkyouSuru,
     IrregularVerbKuru,
     IrregularVerbKuruKanji,
 ]
