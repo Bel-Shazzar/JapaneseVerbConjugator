@@ -1,3 +1,10 @@
+## 2026-12-27 (v1.0.2)
+- return kanji of dekiru only if the input verb contains kanji
+- use uv instead of poetry for dependency management
+- update readme to reflect the changes in dependency management
+- accept python 3.13, 3.14, 3.15 and 3.16
+- accept iteration mark (u+3005) as valid character
+
 ## 2025-01-13 (v1.0.1)
 - return kanji when conjugating "suru" in potential form (できる -> 出来る)
 
