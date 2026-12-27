@@ -31,7 +31,7 @@ def contains_only_japanese_characters(verb):
         {"from": ord("\ufe30"), "to": ord("\ufe4f")},  # compatibility ideographs
         {"from": ord("\uf900"), "to": ord("\ufaff")},  # compatibility ideographs
         {
-            "from": ord("\U0002F800"),
+            "from": ord("\U0002f800"),
             "to": ord("\U0002fa1f"),
         },  # compatibility ideographs
         {"from": ord("\u3040"), "to": ord("\u309f")},  # Japanese Hiragana
@@ -46,6 +46,10 @@ def contains_only_japanese_characters(verb):
             "from": ord("\U0002b820"),
             "to": ord("\U0002ceaf"),
         },  # included as of Unicode 8.0
+        {
+            "from": ord("\U00003005"),
+            "to": ord("\U00003005"),
+        },  # Japanese iteration mark
     ]
 
     for char in verb:
